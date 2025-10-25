@@ -1,0 +1,224 @@
+> Can we implement a simple `ContentView` with a `Counter`?
+
+    struct ContentView: View {
+        var body: some View {
+            Counter()
+        }
+    }
+
+> What would the `Counter` look like?
+
+    struct Counter: View {
+        @State var value = 0
+        var body: some View {
+            Button("\(value)") {
+                value += 1
+            }
+        }
+    }
+
+> Can we run this code?
+
+╭──────────────────────╮
+│                 13:36│
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│          0           │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+╰──────────────────────╯
+> What does the attribute graph look like?
+
+╭───────────╮
+│ContentView│
+╰───────────╯
+      │
+   ╭────╮
+   │body│
+   ╰────╯
+      │
+  ╭───────╮
+  │Counter│
+  ╰───────╯
+
+> What does the attribute graph look like when we also include the counter?
+
+╭───────────╮
+│ContentView│
+╰───────────╯
+      │
+   ╭────╮
+   │body│
+   ╰────╯
+      │
+  ╭───────╮ ╭───────────────╮
+  │Counter│ │@State value: 0│
+  ╰───────╯ ╰───────────────╯
+      ╰──────╭──────╯
+          ╭────╮
+          │body│
+          ╰────╯
+             │
+         ╭──────╮
+         │Button│
+         ╰──────╯
+
+> Can you add an HStack to the ContentView and include some text?
+
+    struct ContentView: View {
+        var body: some View {
+            HStack {
+                Text("Value: ")
+                Counter()
+            }
+        }
+    }
+
+> Can we run this?
+
+╭──────────────────────╮
+│                 13:36│
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│       Value: 0       │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+╰──────────────────────╯
+> What does the attribute graph look like?
+
+ContentView
+     │
+     │
+   body
+     │
+     │
+  HStack
+     │
+  ╭──╰───╮
+Text  Counter  @State value: 0
+         │            │
+         ╰─────╭──────╯
+             body
+               │
+            Button
+
+> How can the HStack relayout when the `ContentView` body is never executed?
+
+> What is a layout computer?
+
+> Please tell me more.
+
+> Can you change the attribute graph to include the layout computers?
+
+ContentView
+     │
+     │
+   body
+     │
+     │
+  HStack
+     │
+     │─────────────────╮
+     │       Text   Counter  @State value: 0
+     │         │       ╰─────╭──────╯
+     │         │           body
+     │         │             ╰───╮
+     │         │              Button
+     │         │                 │
+     │  layoutComputer    layoutComputer
+     │         │                 │
+     ╰─────────╰────────╭────────╯
+                 layoutComputer
+
+> Can you show an example of a `ContentView` with just some text so we can see how the environment works?
+
+╭──────────────────────╮
+│                 13:36│
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│          0           │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+╰──────────────────────╯
+    struct ContentView: View {
+        var body: some View {
+            Text("Hello")
+        }
+    }
+
+ContentView
+     │
+     │           RootEnvironment
+   body                 │
+     │                  │
+     ╰──────────╭───────╯
+              Text
+
+    struct ContentView: View {
+        var body: some View {
+            Text("Hello")
+                .foregroundStyle(.red)
+        }
+    }
+
+ContentView
+     │
+     │           RootEnvironment
+   body                 │
+     │                  │
+     ╰──────────╮───────╯
+         foregroundColor
+                │
+                ╰───────────────────╮
+                │          ModifiedEnvironment
+                │                   │
+                ╰────────╭──────────╯
+                       Text

@@ -1,0 +1,1 @@
+{"nodes":[{"text":"ContentView","position":{"y":0,"x":0},"id":1,"border":true},{"text":"body","position":{"y":4,"x":3},"id":2,"border":true},{"text":"Counter","position":{"y":8,"x":2},"id":3,"border":true}],"edges":[{"destination":2,"id":0,"source":1},{"destination":3,"id":1,"source":2}]}
