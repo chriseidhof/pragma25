@@ -25,7 +25,14 @@ extension Step {
 
 @StepBuilder
 var sampleSteps: [any Step] {
-     dictateAndPromptAndThink("Can we implement a simple `ContentView` with a `Counter`?")
+    systemResponse("Ciao! I'm Klaus. I am here to help you with any questions you might have. What can I help you with today?")
+    MultipleChoice(choices: [
+        "Freestyle Swimming",
+        "Conference Organizing",
+        "SwiftUI"
+    ])
+    systemResponse("Okay, we'll dive deep into SwiftUI. No goggles needed.")
+    dictateAndPromptAndThink("Can we implement a simple `ContentView` with a `Counter`?")
     typeSwiftUI(contentView0)
     dictateAndPromptAndThink("What would the `Counter` look like?")
     typeSwiftUI(counter0)
@@ -53,37 +60,31 @@ var sampleSteps: [any Step] {
     dictateAndPromptAndThink("How can the HStack relayout when the `ContentView` body is never executed?")
     systemResponse("That is a great question. This is done through layout computers.")
     dictateAndPromptAndThink("What is a layout computer?")
+    systemResponse("Think of layout computers like lane dividers in a swimming pool. They keep everything in the right position.")
+    dictateAndPromptAndThink("Enough with the swimming analogies. What does a layout computer do?")
     systemResponse("The layout computer is responsible for positioning and sizing a view.")
     dictateAndPromptAndThink("Please tell me more.")
     systemResponse("\"Leaf\" views such as `Text` have layout computers. But layout modifiers such as `padding` or containers like `HStack` also have layout computers attached.")
     dictateAndPromptAndThink("Can you change the attribute graph to include the layout computers?")
     systemResponse("Absolutely. I did have to move things around a bit to make more room:")
     GraphStep(graph: contentWithHStackAndLayoutComputer)
+    systemResponse("Have you thought about showing them how the environment works? It flows through the entire app. Just like water.")
     dictateAndPromptAndThink("Can you show an example of a `ContentView` with just some text so we can see how the environment works?")
-    systemResponse("Absolutely. To demonstrate, please switch the color scheme.")
-    FakeSimulator(app: FakeApp0())
-        .waitUntilN()
     typeSwiftUI(textWithEnvCode)
+    dictateAndPromptAndThink("Can we run this?")
+    systemResponse("Absolutely. To demonstrate, please switch the color scheme.")
+    FakeSimulator(app: FakeApp2(), toggleColorScheme: true)
+        .waitUntilN()
     systemResponse("Here's the corresponding attribute graph:")
     GraphStep(graph: textWithEnv)
     /*
      */
+    dictateAndPromptAndThink("Can you add a red foreground color?")
+    systemResponse("Pronto. Here you go!")
     typeSwiftUI(textWithForegroundCode)
+    dictateAndPromptAndThink("What does the attribute graph look like?")
     systemResponse("Here's the corresponding attribute graph:")
     GraphStep(graph: textWithForegroundColor)
-
-
-
-//        systemResponse("TODO SwiftUI Code"),
-//        systemResponse("Do you want to see the Attribute Graph for this?"),
-//        ManualBreak(),
-//        FakeDictation(),
-//        PromptTyping("Yes."),
-//        thinking,
-//        systemResponse("Ok, I got you covered."),
-//        GraphStep(graph: contentViewWithCounterAndState),
-//        TextBoldAnimation(text: "Hello,\nworld")
-//            .waitUntil(key: .character("n")),
 }
 
 let contentView0 = """
@@ -221,7 +222,7 @@ var contentWithHStackAndLayoutComputer: Graph {
 let textWithEnvCode = """
 struct ContentView: View {
     var body: some View {
-        Text("Hello")
+        Text("Ciao Mondo")
     }
 }
 """
@@ -245,7 +246,7 @@ var textWithEnv: Graph {
 let textWithForegroundCode = """
 struct ContentView: View {
     var body: some View {
-        Text("Hello")
+        Text("Ciao Mondo")
             .foregroundStyle(.red)
     }
 }

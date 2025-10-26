@@ -118,7 +118,7 @@ struct FakeTyping: Step {
 
         if count >= prompt.count, key == .character("\n") {
             done = true
-            context.output.writePersistent("DONE")
+//            context.output.writePersistent("DONE")
             return .handled
         }
 
@@ -194,6 +194,50 @@ struct TextBoldAnimation: Step {
             }
         }
         context.output.write(result)
+    }
+}
+
+struct MultipleChoice: Step {
+    var choices: [String]
+    var current: Int = 0
+    var done = false
+
+    var text: TAttributedString {
+        var result: [TAttributedString] = []
+        for i in choices.indices {
+            let choice = choices[i]
+            let isSelected = i == current
+            let prefix = isSelected ? "❯" : " "
+            result.append(TAttributedString(prefix).foregroundColor(isSelected ? .green : nil) +
+               TAttributedString(" \(i). ").foregroundColor(.gray) +
+            TAttributedString(choice).foregroundColor(isSelected ? .green : nil)
+                          )
+        }
+        return result.joined(separator: "\n")
+
+    }
+
+    func render(time: TimeInterval, context: inout Context) {
+        context.output.write(text)
+    }
+
+    func onDone(context: inout Context) {
+        context.output.writePersistent(text)
+        context.output.writePersistent("")
+    }
+
+    mutating func handleKeyPress(_ key: Key, context: inout Context) -> KeyHandled {
+        if key == .up {
+            current = max(0, current-1)
+            return .handled
+        } else if key == .down {
+            current = min(choices.count-1, current+1)
+            return .handled
+        } else if key == .character("\n") {
+            done = true
+            return .handled
+        }
+        return .ignored
     }
 }
 

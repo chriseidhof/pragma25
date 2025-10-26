@@ -183,6 +183,7 @@ public func run() {
     let startTime = Date.now
     globalWindowSize = windowSize()
     print(logo.flagFill().render())
+    print("\n\n")
 
     setBlocking(false)
     showCursor(visible: false)

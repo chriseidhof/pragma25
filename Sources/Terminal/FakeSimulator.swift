@@ -69,7 +69,7 @@ struct FakeSimulator<App: FakeApp>: Step {
 
 
     mutating func handleKeyPress(_ key: Key, context: inout Context) -> KeyHandled {
-        if key == .character("c") {
+        if toggleColorScheme, key == .character("c") {
             colorScheme = (colorScheme == .dark) ? .light : .dark
             return .handled
         } else {
@@ -144,6 +144,29 @@ struct FakeApp1: FakeApp {
             value += 1
             return .handled
         }
+        return .ignored
+    }
+
+    func onStart(context: inout Context) {
+        if logging {
+            context.output.writePersistent("View Appeared")
+        }
+    }
+}
+
+struct FakeApp2: FakeApp {
+    var logging = false
+
+    mutating func render(in size: Diagrams.Size, buffer: inout TextBuffer, environment: AppEnvironment) {
+        let text0 = "Ciao Mondo!"
+        let text = text0
+        let x = (size.width - text.count) / 2
+        let y = (size.height - 1) / 2
+        buffer
+            .render(string: text0, at: .init(x: x, y: y), attributes: .init())
+    }
+
+    mutating func handleKeyPress(_ key: Key, context: inout Context) -> KeyHandled {
         return .ignored
     }
 
