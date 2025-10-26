@@ -88,12 +88,6 @@ struct Output {
         showCursor(visible: true)
     }
 
-    mutating func storeCursorPosition(x: Int) {
-        return
-        let column = x
-        oldCursorPosition = .init(linesWritten: linesWritten.count, column: column)
-    }
-
     mutating func log(_ string: String) {
         // append to file in `fd`
         if let fd = fd {
@@ -161,6 +155,7 @@ struct Output {
     }
 
     mutating func flushEverything() {
+        flushFlushables()
         for l in linesWritten {
             print(l)
         }

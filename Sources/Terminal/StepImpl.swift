@@ -111,7 +111,7 @@ struct FakeTyping: Step {
     }
 
     mutating func handleKeyPress(_ key: Key, context: inout Context) -> KeyHandled {
-        if key == .character("t") || key == .character("e") {
+        if case .character(let character) = key, character.isLetter, character.isLowercase {
             count += 1
             return .handled
         }
@@ -177,7 +177,7 @@ struct ManualBreak: Step {
 
 struct TextBoldAnimation: Step {
     var text: String
-    var speed = 0.08 // per character
+    var speed = 0.16 // per character
     var done: Bool = false
 
     func render(time: TimeInterval, context: inout Context) {

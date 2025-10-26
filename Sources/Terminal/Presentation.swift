@@ -6,7 +6,7 @@ import SwiftUI
 
 extension Step {
     func waitUntilN() -> some Step {
-        self.waitUntil(key: .character("n"))
+        self.waitUntil(key: .character("N"))
     }
 }
 

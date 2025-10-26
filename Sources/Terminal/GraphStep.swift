@@ -92,7 +92,7 @@ struct GraphStep: Step {
                 }
             }
             return .handled
-        case .character("n"):
+        case .character("N"):
             if steps.isEmpty {
                 done = true
             } else {

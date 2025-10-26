@@ -123,8 +123,8 @@ struct App {
         Prompt(str: context.appState.prompt, voice: context.appState.dictation)
             .render(time: time, output: &context.output)
 //        context.output.write("\(time.formatted(.number.precision(.fractionLength(1)))) - \(stepIndex)")
-        var statusLine = [
-            TAttributedString("\(stepIndex)")
+        var statusLine: [TAttributedString] = [
+//            TAttributedString("\(stepIndex)")
         ]
         if !context.appState.status.isEmpty {
             statusLine.append(TAttributedString(context.appState.status).foregroundColor(.gray))

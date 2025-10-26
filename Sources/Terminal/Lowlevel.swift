@@ -212,7 +212,7 @@ public func run() {
         ctx.output.flushEverything()
 //        ctx.output.write("\(globalWindowSize!)")
 //        exit(0)
-        usleep(100_000) 
+        usleep(50_000) 
 //        ctx.output.write("Frame \(frameCounter)")
         frameCounter += 1
     }
