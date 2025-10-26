@@ -127,9 +127,11 @@ func showCursor() {
 //}
 //
 func _write(_ str: String, fd: Int32 = STDOUT_FILENO) {
+    fflush(stdout)  // Flush any buffered print() output first
     _ = str.withCString { str in
         write(fd, str, strlen(str))
     }
+    fflush(stdout)  // Ensure write is visible before next print()
 }
 
 func winsz_handler(sig: Int32) {
