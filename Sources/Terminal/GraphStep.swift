@@ -52,7 +52,7 @@ struct GraphStep: Step {
     }
 
     mutating func render(time: TimeInterval, context: inout Context) {
-        for n in 0..<newlines {
+        for _ in 0..<newlines {
             context.output.write("")
         }
         context.appState.status = status

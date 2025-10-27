@@ -55,7 +55,7 @@ struct FakeSimulator<App: FakeApp>: Step {
     }
 
     mutating func onDone(context: inout Context) {
-        context.output.writePersistent(run())
+        context.output.writePersistent(run().plainText())
         context.output.writePersistent("")
         context.appState.status = ""
     }

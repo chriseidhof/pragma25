@@ -1,3 +1,243 @@
+• Ciao! I'm Klaus. I am here to help you with any questions you might have. What can I help you with today?
+
+❯ 0. Freestyle Swimming
+  1. Conference Organizing
+  2. SwiftUI
+
+• Okay, we'll dive deep into SwiftUI. No goggles needed.
+
+> Can we implement a simple `ContentView` with a `Counter`?
+
+• My training data is not just pool lap times. There's also lots of SwiftUI:
+
+    struct ContentView: View {
+        var body: some View {
+            Counter()
+        }
+    }
+
+> What would the `Counter` look like?
+
+    struct Counter: View {
+        @State var value = 0
+        var body: some View {
+            Button("\(value)") {
+                value += 1
+            }
+        }
+    }
+
+> Can we run this code?
+
+• How do you want to run this?
+
+❯ 0. As a Mac App
+  1. In the Klaus Kode Simulator
+
+• Let me quickly vibe-code the simulator...
+
+╭──────────────────────╮
+│                 16:52│
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│          0           │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+╰──────────────────────╯
+
+> What does the attribute graph look like?
+
+• Here's an interactive diagram that contains the attribute graph for the `ContentView`.
+
+╭───────────╮
+│ContentView│
+╰───────────╯
+      │
+   ╭────╮
+   │body│
+   ╰────╯
+      │
+  ╭───────╮
+  │Counter│
+  ╰───────╯
+
+> What does the attribute graph look like when we also include the counter?
+
+╭───────────╮
+│ContentView│
+╰───────────╯
+      │
+   ╭────╮
+   │body│
+   ╰────╯
+      │
+  ╭───────╮ ╭───────────────╮
+  │Counter│ │@State value: 0│
+  ╰───────╯ ╰───────────────╯
+      ╰──────╭──────╯
+          ╭────╮
+          │body│
+          ╰────╯
+             │
+         ╭──────╮
+         │Button│
+         ╰──────╯
+
+> Can you add an HStack to the ContentView and include some text?
+
+    struct ContentView: View {
+        var body: some View {
+            HStack {
+                Text("Value: ")
+                Counter()
+            }
+        }
+    }
+
+> Can we run this?
+
+╭──────────────────────╮
+│                 16:52│
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│       Value: 0       │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+╰──────────────────────╯
+
+> What does the attribute graph look like?
+
+• I've removed the borders for you, so we have a bit more space.
+
+ContentView
+     │
+     │
+   body
+     │
+     │
+  HStack
+     │
+  ╭──╰───╮
+Text  Counter  @State value: 0
+         │            │
+         ╰─────╭──────╯
+             body
+               │
+            Button
+
+> How can the HStack relayout when the `ContentView` body is never executed?
+
+• That is a great question. This is done through layout computers.
+
+> What is a layout computer?
+
+• Think of layout computers like lane dividers in a swimming pool. They keep everything in the right position.
+
+> Enough with the swimming analogies. What does a layout computer do?
+
+• The layout computer is responsible for positioning and sizing a view.
+
+> Please tell me more.
+
+• "Leaf" views such as `Text` have layout computers. But layout modifiers such as `padding` or containers like `HStack` also have layout computers attached.
+
+> Can you change the attribute graph to include the layout computers?
+
+• Assolutamente. I did have to move things around a bit to make more room:
+
+ContentView
+     │
+     │
+   body
+     │
+     │
+  HStack
+     │
+     │─────────────────╮
+     │       Text   Counter  @State value: 0
+     │         │       ╰─────╭──────╯
+     │         │           body
+     │         │             ╰───╮
+     │         │              Button
+     │         │                 │
+     │  layoutComputer    layoutComputer
+     │         │                 │
+     ╰─────────╰────────╭────────╯
+                 layoutComputer
+
+• Have you thought about showing them how the environment works? It flows through the entire app. Just like water.
+
+> Yes, that's a good idea. Grazie, Klaus.
+
+> Can you show an example of a `ContentView` with just some text so we can see how the environment works?
+
+    struct ContentView: View {
+        var body: some View {
+            Text("Ciao Mondo")
+        }
+    }
+
+> Can we run this?
+
+• Absolutely. To demonstrate, please switch the color scheme.
+
+╭──────────────────────╮
+│                 16:52│
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│     Ciao Mondo!      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+│                      │
+╰──────────────────────╯
+
 • Here's the corresponding attribute graph:
 
 ContentView

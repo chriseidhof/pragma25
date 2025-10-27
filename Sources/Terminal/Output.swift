@@ -53,7 +53,6 @@ struct Output {
         linesWritten = []
         oldCursorPosition = nil
         resetColors()
-        flushFlushables()
         _resetFontAndColors()
     }
 
