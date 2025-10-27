@@ -1,8 +1,14 @@
+• Ciao! I'm Klaus. I am here to help you with any questions you might have. What can I help you with today?
+
 ❯ 0. Freestyle Swimming
   1. Conference Organizing
   2. SwiftUI
 
+• Okay, we'll dive deep into SwiftUI. No goggles needed.
+
 > Can we implement a simple `ContentView` with a `Counter`?
+
+• My training data is not just pool lap times. There's also lots of SwiftUI:
 
     struct ContentView: View {
         var body: some View {
@@ -23,8 +29,15 @@
 
 > Can we run this code?
 
+• How do you want to run this?
+
+❯ 0. As a Mac App
+  1. In the Klaus Kode Simulator
+
+• Let me quickly vibe-code the simulator...
+
 ╭──────────────────────╮
-│                 18:30│
+│                 11:16│
 │                      │
 │                      │
 │                      │
@@ -48,6 +61,8 @@
 │                      │
 ╰──────────────────────╯
 > What does the attribute graph look like?
+
+• Here's an interactive diagram that contains the attribute graph for the `ContentView`.
 
 ╭───────────╮
 │ContentView│
@@ -97,7 +112,7 @@
 > Can we run this?
 
 ╭──────────────────────╮
-│                 18:30│
+│                 11:16│
 │                      │
 │                      │
 │                      │
@@ -122,6 +137,8 @@
 ╰──────────────────────╯
 > What does the attribute graph look like?
 
+• I've removed the borders for you, so we have a bit more space.
+
 ContentView
      │
      │
@@ -140,13 +157,23 @@ Text  Counter  @State value: 0
 
 > How can the HStack relayout when the `ContentView` body is never executed?
 
+• That is a great question. This is done through layout computers.
+
 > What is a layout computer?
+
+• Think of layout computers like lane dividers in a swimming pool. They keep everything in the right position.
 
 > Enough with the swimming analogies. What does a layout computer do?
 
+• The layout computer is responsible for positioning and sizing a view.
+
 > Please tell me more.
 
+• "Leaf" views such as `Text` have layout computers. But layout modifiers such as `padding` or containers like `HStack` also have layout computers attached.
+
 > Can you change the attribute graph to include the layout computers?
+
+• Assolutamente. I did have to move things around a bit to make more room:
 
 ContentView
      │
@@ -168,6 +195,10 @@ ContentView
      ╰─────────╰────────╭────────╯
                  layoutComputer
 
+• Have you thought about showing them how the environment works? It flows through the entire app. Just like water.
+
+> Yes, that's a good idea. Grazie, Klaus.
+
 > Can you show an example of a `ContentView` with just some text so we can see how the environment works?
 
     struct ContentView: View {
@@ -178,8 +209,10 @@ ContentView
 
 > Can we run this?
 
+• Absolutely. To demonstrate, please switch the color scheme.
+
 ╭──────────────────────╮
-│                 18:30│
+│                 11:16│
 │                      │
 │                      │
 │                      │
@@ -202,6 +235,8 @@ ContentView
 │                      │
 │                      │
 ╰──────────────────────╯
+• Here's the corresponding attribute graph:
+
 ContentView
      │
      │           RootEnvironment
@@ -212,6 +247,8 @@ ContentView
 
 > Can you add a red foreground color?
 
+• Rosso! Like the shirts of the Baywatch lifeguards...
+
     struct ContentView: View {
         var body: some View {
             Text("Ciao Mondo")
@@ -220,6 +257,8 @@ ContentView
     }
 
 > What does the attribute graph look like?
+
+• Here's the corresponding attribute graph:
 
 ContentView
      │
@@ -234,3 +273,13 @@ ContentView
                 │                   │
                 ╰────────╭──────────╯
                        Text
+
+> Do you have any pointers to learn more about the attribute graph?
+
+• Yes, here you go:
+
+- A System for Efficient and Flexible One-Way Constraint Evaluation in C++
+- https://rensbr.eu/blog/swiftui-attribute-graph/
+- https://github.com/OpenSwiftUIProject/AGDebugKit
+- https://developer.apple.com/videos/play/wwdc2025/306/?time=1226
+- https://chris.eidhof.nl/note/attribute-graph/

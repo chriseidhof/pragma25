@@ -19,8 +19,22 @@ extension Step {
 //        .waitUntilN()
     FakeTyping(text)
         .waitUntilN()
+    thinking
+}
+
+var thinking: some Step {
     TextBoldAnimation(text: "Thinking…")
         .waitUntilN()
+}
+
+@StepBuilder
+func systemResponseWithDeletion(
+    mistake: String,
+    actualResponse: String
+) -> [any Step] {
+    AnimateTyping("• " + mistake, flush: false)
+    AnimateTyping("• " + mistake, flush: false, backwards: true)
+    systemResponse(.init(actualResponse), animated: true)
 }
 
 @StepBuilder
@@ -33,13 +47,22 @@ var sampleSteps: [any Step] {
     ])
     systemResponse("Okay, we'll dive deep into SwiftUI. No goggles needed.")
     dictateAndPromptAndThink("Can we implement a simple `ContentView` with a `Counter`?")
+    systemResponse("My training data is not just pool lap times. There's also lots of SwiftUI:")
     typeSwiftUI(contentView0)
     dictateAndPromptAndThink("What would the `Counter` look like?")
     typeSwiftUI(counter0)
     dictateAndPromptAndThink("Can we run this code?")
+    systemResponse("How do you want to run this?")
+    MultipleChoice(choices: [
+        "As a Mac App",
+        "In the Klaus Kode Simulator"
+    ])
+    systemResponse("Let me quickly vibe-code the simulator...")
+    thinking
     FakeSimulator(app: FakeApp0())
         .waitUntilN()
     dictateAndPromptAndThink("What does the attribute graph look like?")
+    systemResponse("Here's an interactive diagram that contains the attribute graph for the `ContentView`.")
     GraphStep(graph: contentViewBody0)
     dictateAndPromptAndThink("What does the attribute graph look like when we also include the counter?")
     GraphStep(graph: contentViewWithCounterAndState, invalidate: { node, graph in
@@ -66,25 +89,38 @@ var sampleSteps: [any Step] {
     dictateAndPromptAndThink("Please tell me more.")
     systemResponse("\"Leaf\" views such as `Text` have layout computers. But layout modifiers such as `padding` or containers like `HStack` also have layout computers attached.")
     dictateAndPromptAndThink("Can you change the attribute graph to include the layout computers?")
-    systemResponse("Absolutely. I did have to move things around a bit to make more room:")
+    systemResponse("Assolutamente. I did have to move things around a bit to make more room:")
     GraphStep(graph: contentWithHStackAndLayoutComputer)
+    thinking
     systemResponse("Have you thought about showing them how the environment works? It flows through the entire app. Just like water.")
+    dictateAndPromptAndThink("Yes, that's a good idea. Grazie, Klaus.")
+    systemResponseWithDeletion(mistake: "It's kind of like in swimming...", actualResponse: "Almost... okay, what do you want to see?")
     dictateAndPromptAndThink("Can you show an example of a `ContentView` with just some text so we can see how the environment works?")
     typeSwiftUI(textWithEnvCode)
     dictateAndPromptAndThink("Can we run this?")
     systemResponse("Absolutely. To demonstrate, please switch the color scheme.")
     FakeSimulator(app: FakeApp2(), toggleColorScheme: true)
         .waitUntilN()
+    thinking
     systemResponse("Here's the corresponding attribute graph:")
     GraphStep(graph: textWithEnv)
-    /*
-     */
     dictateAndPromptAndThink("Can you add a red foreground color?")
-    systemResponse("Pronto. Here you go!")
+    systemResponse("Rosso! Like the shirts of the Baywatch lifeguards...")
     typeSwiftUI(textWithForegroundCode)
     dictateAndPromptAndThink("What does the attribute graph look like?")
     systemResponse("Here's the corresponding attribute graph:")
     GraphStep(graph: textWithForegroundColor)
+    dictateAndPromptAndThink("Do you have any pointers to learn more about the attribute graph?")
+    systemResponse("""
+    Yes, here you go:
+    
+    - A System for Efficient and Flexible One-Way Constraint Evaluation in C++
+    - https://rensbr.eu/blog/swiftui-attribute-graph/
+    - https://github.com/OpenSwiftUIProject/AGDebugKit
+    - https://developer.apple.com/videos/play/wwdc2025/306/?time=1226
+    - https://chris.eidhof.nl/note/attribute-graph/
+    """)
+    
 }
 
 let contentView0 = """

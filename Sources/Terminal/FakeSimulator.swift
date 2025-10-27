@@ -163,7 +163,7 @@ struct FakeApp2: FakeApp {
         let x = (size.width - text.count) / 2
         let y = (size.height - 1) / 2
         buffer
-            .render(string: text0, at: .init(x: x, y: y), attributes: .init())
+            .render(string: text0, at: .init(x: x, y: y), attributes: environment.attributes)
     }
 
     mutating func handleKeyPress(_ key: Key, context: inout Context) -> KeyHandled {

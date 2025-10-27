@@ -12,8 +12,17 @@ struct FlushOutput: Step {
     }
 }
 
-func systemResponse(_ text: TAttributedString) -> some Step {
-    FlushOutput(message: "• " + text)
+func systemResponse(_ text: TAttributedString, animated: Bool = false) -> any Step {
+    let str = "• " + text
+    if animated {
+        return AnimateTyping(str)
+    } else {
+        return FlushOutput(message: str)
+    }
+}
+
+func systemResponseAndDelete(_ text: TAttributedString) -> some Step {
+    AnimateTypingPieceByPiece("• " as TAttributedString + text)
 }
 
 struct DebugStep: Step {
@@ -58,12 +67,22 @@ struct AnimateTypingPieceByPiece: Step {
 
 struct AnimateTyping: Step {
     var startTime: Date? = nil
-    var text: String
+    var text: TAttributedString
     var done = false
+    var flush: Bool = true
     var timePerCharacter: TimeInterval = 0.05
+    var backwards: Bool = false
 
-    init(_ text: String) {
+    init(_ text: String, flush: Bool = true, backwards: Bool = false) {
+        self.text = .init(text)
+        self.flush = flush
+        self.backwards = backwards
+    }
+
+    init(_ text: TAttributedString, flush: Bool = true, backwards: Bool = false) {
         self.text = text
+        self.flush = flush
+        self.backwards = backwards
     }
 
     mutating func onStart(context: inout Context) {
@@ -74,12 +93,14 @@ struct AnimateTyping: Step {
         guard !done, let s = startTime else { return }
         let time = Date.now.timeIntervalSince(s)
         let length = Int(time / timePerCharacter)
-        context.output.write(String(text.prefix(length)))
-        if length > text.count {
+        let prefixLength = backwards ? text.length - length : length
+        context.output.write(text.prefix(prefixLength))
+        if length > text.length {
             done = true
-            context.output.writePersistent(text)
-            context.output.writePersistent("")
-            context.appState.prompt = ""
+            if flush {
+                context.output.writePersistent(text)
+                context.output.writePersistent("")
+            }
         }
     }
 }
@@ -121,8 +142,6 @@ struct FakeTyping: Step {
 //            context.output.writePersistent("DONE")
             return .handled
         }
-
-        context.output.writePersistent("ignore")
 
         return .ignored
     }
@@ -219,6 +238,7 @@ struct MultipleChoice: Step {
 
     func render(time: TimeInterval, context: inout Context) {
         context.output.write(text)
+        context.output.write("")
     }
 
     func onDone(context: inout Context) {

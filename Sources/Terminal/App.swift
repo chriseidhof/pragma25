@@ -98,6 +98,7 @@ struct App {
         ctx.output.useEscapeCodes = false
         while !remainder.isEmpty {
             var step = remainder.removeFirst()
+            step.onStart(context: &ctx)
             step.onDone(context: &ctx)
         }
         let transcript = ctx.output.scrollFlushable.joined(separator: "\n")

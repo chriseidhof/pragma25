@@ -153,6 +153,12 @@ struct AttributedStringPiece: Hashable {
         state = attributes
         return result
     }
+
+    func prefix(_ maxLength: Int) -> Self {
+        var copy = self
+        copy.string = String(copy.string.prefix(maxLength))
+        return copy
+    }
 }
 
 struct TerminalColor: Hashable {
@@ -185,5 +191,17 @@ extension [TAttributedString] {
         guard let f = first else { return "" }
         if separator == "" { return dropFirst().reduce(f, +) }
         return dropFirst().reduce(f, { $0 + separator + $1 })
+    }
+}
+
+extension TAttributedString {
+    func prefix(_ maxLength: Int) -> TAttributedString {
+        var result = TAttributedString()
+        for i in 0..<pieces.count {
+            if result.length >= maxLength { return result }
+            let piece = pieces[i].prefix(maxLength-result.length)
+            result.pieces.append(piece)
+        }
+        return result
     }
 }

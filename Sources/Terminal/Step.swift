@@ -38,4 +38,13 @@ enum StepBuilder {
     static func buildPartialBlock(accumulated: [any Step], next: [any Step]) -> [any Step] {
         return accumulated + next
     }
+
+    static func buildEither(first component: [any Step]) -> [any Step] {
+        component
+    }
+
+    static func buildEither(second component: [any Step]) -> [any Step] {
+        component
+    }
+
 }
