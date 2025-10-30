@@ -25,7 +25,7 @@ func getCharNonBlocking() -> Character? {
 }
 
 
-func clearScreen() {
+func _clearScreen() {
     _write("\u{1b}[2J")
 }
 
@@ -200,7 +200,11 @@ public func run() {
 
     var frameCounter = 0
     while true {
-//        ctx.output.size = globalWindowSize!
+        let size = globalWindowSize!
+        if size != ctx.output.size {
+            ctx.output.size = size
+            ctx.output.clearScreen()
+        }
         if let key = readKey() {
             app.interpret(key: key, context: &ctx)
         }

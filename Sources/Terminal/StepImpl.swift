@@ -237,6 +237,7 @@ struct MultipleChoice: Step {
     }
 
     func render(time: TimeInterval, context: inout Context) {
+        context.output.write("")
         context.output.write(text)
         context.output.write("")
     }

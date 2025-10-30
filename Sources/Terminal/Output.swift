@@ -32,6 +32,11 @@ struct Output {
         scrollFlushable.append(string)
     }
 
+    mutating func clearScreen() {
+        _clearScreen()
+        linesWritten = []
+    }
+
     mutating func writePersistent(_ string: TAttributedString) {
 //        if linesWritten.count == 0 {
 //            print(string.render())

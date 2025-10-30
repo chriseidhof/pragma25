@@ -18,7 +18,7 @@ let package = Package(
             name: "Diagrams",
             targets: ["Diagrams", ]
         ),
-        .executable(name: "Example", targets: ["Example"])
+        .executable(name: "klaus", targets: ["Example"])
     ],
     dependencies: [ ],
     targets: [
